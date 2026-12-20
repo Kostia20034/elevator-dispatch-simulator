@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which elevator arrives first?</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><div class="tag">ELEVATOR LAB &nbsp; / &nbsp; RECORDED SIMULATION</div>
+<h1>Which elevator arrives first?</h1>
+<p>Same building, same passengers, two ways to choose an elevator.</p></header>
+<div class="bar">
+<div class="tabs"><button id="learn">1 · One ride</button><button id="guide">2 · Compare rules</button><button id="all">3 · Busy building</button></div>
+<label>Scenario <select id="scenario"></select></label>
+</div>
+<div id="lesson" hidden>
+<div class="threadbar"><button id="auto">▶ Play</button><button id="prevStep">← Back</button><span id="progress"></span><button id="nextStep">Next step →</button><button id="startOver">Restart</button></div>
+<div class="lessonGrid">
+<article>
+<div class="row"><h2 id="actor"></h2><label><input id="actual" type="checkbox"> C code</label></div>
+<div id="stepList"></div>
+<div id="origin"></div><pre id="instruction"></pre>
+<div id="explain"></div>
+</article>
+<article><h2 id="route"></h2><div id="phase"></div><div id="building"></div><div id="where"></div></article>
+</div>
+<p>Recorded actions come from one C run. Code steps explain startup, waits and signals in program order. They have no recorded timestamps. Playback pauses longer on explanations.</p>
+</div>
+<div id="comparison">
+<div class="story"><strong id="headline"></strong><span id="hint"></span></div>
+<nav aria-label="Replay">
+<button id="play">▶ Play</button><button id="reset">Restart</button>
+<input aria-label="Replay position" id="seek" type="range" min="0" max="10000" value="0">
+<select aria-label="Playback speed" id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select>
+</nav>
+<section></section>
+<div id="steps"><span>Jump to</span><button id="pickup">First pickup</button><button id="both">Both picked up</button><button id="finish">Result</button></div>
+<details id="threads">
+<summary>Behind the scenes · Follow the threads</summary>
+<div class="threadbar">
+<label>Watch <select id="side"><option value="first">First available</option><option value="nearest">Closest available</option></select></label>
+<label><input type="checkbox" id="source"> Show C code</label>
+</div>
+<div class="event">
+<div id="who"></div>
+<strong id="action"></strong>
+<div id="snippet" hidden><span id="line"></span><pre id="code"></pre></div>
+</div>
+<div class="threadbar"><button id="back">← Previous</button><span id="counter"></span><button id="next">Next event →</button></div>
+<p id="scope"></p>
+<details id="startup"><summary>How are threads created?</summary>
+<p>A thread is an independent path through the program. At startup, the main thread creates one for each passenger and each elevator. Each can wait while others keep working.</p>
+<div id="creation"></div>
+<p>The main thread and all workers meet at a starting line called a barrier. Once everyone is ready, the simulation begins.</p>
+<p>These are the startup instructions from main.c. The recording starts tracking elevators after creation. It doesn’t capture creation times or which thread the CPU runs at each instant.</p>
+</details>
+</details>
+<p id="legend"></p>
+<details><summary>See results across all six scenarios</summary>
+<p id="description"></p>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>Average wait</th><th>Longest wait</th><th>Floors traveled</th><th>Total time</th><th>Trips/sec</th></tr></thead><tbody></tbody></table></div>
+<p>Each column averages six runs. Longest wait averages the longest wait in each run. Wait starts when someone calls an elevator and ends when they get in. Times are from the simulation, slowed down for playback.</p></details>
+</div></main>
+<script src="solo.js"></script><script src="runs.js"></script>
+<script src="replay.js"></script><script src="threads.js"></script><script src="lesson.js"></script>
+</html>

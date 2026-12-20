@@ -1,0 +1,36 @@
+﻿# Local notes, secrets and personal files
+AGENTS.md
+TASKS.md
+.env*
+*.key
+*.pem
+*.p12
+*.pfx
+*resume*
+*profile*
+*answers*
+*.pdf
+*.docx
+*.bak
+*.backup
+backups/
+
+# Local builds and test output
+/build/
+/elevator
+*.exe
+*.o
+*.obj
+*.log
+node_modules/
+playwright-report/
+test-results/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+
+# Keep runs.js and solo.js tracked for the offline replay.
