@@ -1,55 +1,55 @@
 ﻿// Source excerpts supplement the recorded actions without inventing timestamps.
 const lessonSource={
   "init": [
-    "hw5.c 41",
+    "dispatch.c 41",
     "pthread_cond_init(&cars[i].changed, NULL);"
   ],
   "ready": [
-    "hw5.c 22–23",
+    "dispatch.c 22–23",
     "while (!stopped && car->phase != ASSIGNED)\npthread_cond_wait(&car->changed, &mutex);"
   ],
   "check": [
-    "hw5.c 85–86",
+    "dispatch.c 85–86",
     "while ((id = choose_car(from)) < 0)\npthread_cond_wait(&available, &mutex);"
   ],
   "assign": [
-    "hw5.c 91–92",
+    "dispatch.c 91–92",
     "advance(car, ASSIGNED);\nwait_for(car, BOARDING);"
   ],
   "pickup": [
-    "hw5.c 128",
+    "dispatch.c 128",
     "travel(id, floor, pickup, move);"
   ],
   "boarding": [
-    "hw5.c 131–132",
+    "dispatch.c 131–132",
     "advance(car, BOARDING);\nwait_for(car, RIDING);"
   ],
   "ride": [
-    "hw5.c 97–98",
+    "dispatch.c 97–98",
     "advance(car, RIDING);\nwait_for(car, ARRIVED);"
   ],
   "travel": [
-    "hw5.c 136",
+    "dispatch.c 136",
     "travel(id, pickup, destination, move);"
   ],
   "arrival": [
-    "hw5.c 139–140",
+    "dispatch.c 139–140",
     "advance(car, ARRIVED);\nwait_for(car, EMPTY);"
   ],
   "empty": [
-    "hw5.c 103–104",
+    "dispatch.c 103–104",
     "advance(car, EMPTY);\nwait_for(car, CLOSED);"
   ],
   "closed": [
-    "hw5.c 146",
+    "dispatch.c 146",
     "advance(car, CLOSED);"
   ],
   "release": [
-    "hw5.c 105–106",
+    "dispatch.c 105–106",
     "car->phase = IDLE;\npthread_cond_signal(&available);"
   ],
   "stop": [
-    "hw5.c 34",
+    "dispatch.c 34",
     "pthread_cond_broadcast(&cars[i].changed);"
   ],
   "join": [
@@ -57,11 +57,11 @@ const lessonSource={
     "pthread_join(psn[i], NULL);\n\nstop_dispatch();"
   ],
   "signal": [
-    "hw5.c 70–71",
+    "dispatch.c 70–71",
     "car->phase = phase;\npthread_cond_signal(&car->changed);"
   ],
   "wait": [
-    "hw5.c 76–77",
+    "dispatch.c 76–77",
     "while (car->phase != phase)\npthread_cond_wait(&car->changed, &mutex);"
   ]
 }
@@ -169,9 +169,9 @@ function renderStep(){
   $('origin').textContent=(s.event?'Recorded · '+(s.event[0]/1000).toFixed(3)+' ms':'Code walkthrough')+' · '+s.source[0]
   $('instruction').textContent=$('actual').checked?s.source[1]:s.pseudo
   if($('actual').checked && s.source[1].includes('advance(')){
-    $('instruction').textContent+='\n\n// advance · hw5.c 70–71\n'+lessonSource.signal[1]
+    $('instruction').textContent+='\n\n// advance · dispatch.c 70–71\n'+lessonSource.signal[1]
     if(s.source[1].includes('wait_for('))
-      $('instruction').textContent+='\n\n// wait_for · hw5.c 76–77\n'+lessonSource.wait[1]
+      $('instruction').textContent+='\n\n// wait_for · dispatch.c 76–77\n'+lessonSource.wait[1]
   }
   $('explain').textContent=s.explain
   $('phase').textContent=s.created+' of 4 elevator threads created · '+s.phase
