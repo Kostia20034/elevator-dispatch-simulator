@@ -1,4 +1,4 @@
-﻿# Elevator Dispatch Lab
+﻿# Elevator Dispatch Simulator
 
 A C simulator that uses POSIX threads to coordinate passengers and elevators.
 It compares two dispatch rules with matched benchmarks and a browser replay.
