@@ -8,6 +8,14 @@ const errors=[]
 page.on('pageerror',err=>errors.push(err.message))
 await page.goto(require('node:url').pathToFileURL(process.cwd()+'/index.html').href)
 page.setDefaultTimeout(3000)
+// Without its own icon, the live page shows the one from the site root, which belongs to another project.
+assert(await page.evaluate(async()=>{
+  const icon=new Image()
+  icon.src=document.querySelector('link[rel=icon]').href
+  await icon.decode()
+  return icon.src.endsWith('/favicon.svg') && icon.naturalWidth>0
+}),'The page must load its own elevator icon')
+console.log('Elevator tab icon passed')
 assert.equal(await page.getByText('What are the two kinds of condition variables?').count(),0)
 for(const [ref,text] of await page.evaluate(()=>Object.values(lessonSource))){
   const [file,range]=ref.split(' ')

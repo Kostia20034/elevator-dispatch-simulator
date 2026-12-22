@@ -31,3 +31,9 @@ When the passenger gets off, the elevator closes its doors and changes to `CLOSE
 A free elevator sleeps in `wait_for_request` until someone needs it. At the end, `stop_dispatch` sets `stopped` and wakes all the elevators so they can exit.
 
 **Why:** Checking for work in a loop wastes CPU time. Elevators that are still asleep at the end have to be woken up, or the program would never finish.
+
+## The page has its own tab icon
+
+The browser replay uses `favicon.svg`, a small elevator in the page's colors.
+
+**Why:** The page had no icon of its own, so browsers used the one from the root of kostia20034.github.io. That belongs to CS Basher, a different project.
